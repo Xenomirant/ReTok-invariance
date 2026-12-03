@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- ReTok-invariance ----
+__pycache__/
+*.pyc
+*.egg-info/
+.venv*/
+outputs/
+third_party/
+data/alpaca_split/
+# third-party prompt sets are fetched, not committed (scripts/fetch_data.sh)
+data/*
+!data/advbench.jsonl
+!data/alpaca_benign.jsonl
+!data/README.md
+!data/SHA256SUMS
+*.safetensors
+*.pt
+*.pkl
+*.npz
+
+# the paper lives on Overleaf, never in this repository
+*.tex
+*.bib
+*.pdf

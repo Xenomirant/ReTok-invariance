@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retok"
+version = "0.1.0"
+description = "Retokenization sensitivity, consistency training and adversarial-tokenization search for LLMs"
+readme = "README.md"
+requires-python = ">=3.11"
+# Exact versions the paper's runs used are in locks/lock-train.txt (training, attacks, judges) and
+# locks/lock-vllm.txt (vLLM generation and lm-eval capability). These ranges are what the code needs.
+dependencies = [
+    "torch>=2.6",
+    "transformers>=4.57",
+    "accelerate>=1.0",
+    "datasets>=3.0",
+    "huggingface_hub",
+    "safetensors",
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "tqdm",
+    "Levenshtein",
+    "bitsandbytes",  # 8-bit AdamW in consistency training
+    "peft",          # LoRA exposure baselines
+    "advtok @ git+https://github.com/RenatoGeh/advtok@06572f36a5ce7adb4dba8e6a4a7bbf3ed79ee111",
+]
+
+[project.optional-dependencies]
+# Section 3 / splittability appendix: feature regression and corpus replication
+sensitivity = ["statsmodels", "wordfreq"]
+# Capability benchmarks (MMLU, GSM8K, IFEval)
+capability = ["lm_eval==0.4.13"]
+# Fast generation for safety_bench / capability; install into a separate environment (locks/lock-vllm.txt)
+vllm = ["vllm==0.12.0"]
+
+[tool.setuptools.packages.find]
+include = ["retok*"]
